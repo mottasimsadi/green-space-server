@@ -25,7 +25,14 @@ async function run() {
     // Connect the client to the server	(optional starting in v4.7)
     await client.connect();
 
+    const tipsCollection = client.db("gardenDB").collection("gardenTips");
 
+    // POST a new tip
+    app.post("/tips", async (req, res) => {
+      const newTip = req.body;
+      const result = await tipsCollection.insertOne(newTip);
+      res.send(result);
+    });
 
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
