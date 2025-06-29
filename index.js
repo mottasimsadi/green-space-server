@@ -1,7 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
-const { MongoClient, ServerApiVersion } = require("mongodb");
+const { MongoClient, ServerApiVersion, ObjectId } = require("mongodb");
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -32,6 +32,23 @@ async function run() {
       const { status } = req.query;
       const query = status ? { availability: status } : {};
       const result = await tipsCollection.find(query).toArray();
+      res.send(result);
+    });
+
+    // GET tip by ID
+    app.get("/tips/:id", async (req, res) => {
+      const id = req.params.id;
+      const result = await tipsCollection.findOne({ _id: new ObjectId(id) });
+      res.send(result);
+    });
+
+    // PATCH tip like
+    app.patch("/tips/:id/like", async (req, res) => {
+      const id = req.params.id;
+      const result = await tipsCollection.updateOne(
+        { _id: new ObjectId(id) },
+        { $inc: { totalLiked: 1 } }
+      );
       res.send(result);
     });
 
