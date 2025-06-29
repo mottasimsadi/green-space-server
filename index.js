@@ -27,6 +27,14 @@ async function run() {
 
     const tipsCollection = client.db("gardenDB").collection("gardenTips");
 
+    // Get all garden tips with public status availability
+    app.get("/tips", async (req, res) => {
+      const { status } = req.query;
+      const query = status ? { availability: status } : {};
+      const result = await tipsCollection.find(query).toArray();
+      res.send(result);
+    });
+
     // POST a new tip
     app.post("/tips", async (req, res) => {
       const newTip = req.body;
