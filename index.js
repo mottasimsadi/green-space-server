@@ -79,6 +79,13 @@ async function run() {
       res.send(result);
     });
 
+    // Delete a tip by ID
+    app.delete("/tips/:id", async (req, res) => {
+      const id = req.params.id;
+      const result = await tipsCollection.deleteOne({ _id: new ObjectId(id) });
+      res.send(result);
+    });
+
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log(
