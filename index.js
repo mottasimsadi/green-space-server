@@ -68,6 +68,17 @@ async function run() {
       res.send(result);
     });
 
+    // Update a tip by ID
+    app.patch("/tips/:id", async (req, res) => {
+      const id = req.params.id;
+      const updatedTip = req.body;
+      const result = await tipsCollection.updateOne(
+        { _id: new ObjectId(id) },
+        { $set: updatedTip }
+      );
+      res.send(result);
+    });
+
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log(
