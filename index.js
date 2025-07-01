@@ -35,6 +35,16 @@ async function run() {
       res.send(result);
     });
 
+    // Get top 6 most liked tips
+    app.get("/tips/trending", async (req, res) => {
+      const result = await tipsCollection
+        .find({ availability: "Public" })
+        .sort({ totalLiked: -1 })
+        .limit(6)
+        .toArray();
+      res.send(result);
+    });
+
     // GET tip by ID
     app.get("/tips/:id", async (req, res) => {
       const id = req.params.id;
@@ -84,20 +94,6 @@ async function run() {
       const id = req.params.id;
       const result = await tipsCollection.deleteOne({ _id: new ObjectId(id) });
       res.send(result);
-    });
-
-    // Get top 6 most liked public tips
-    app.get("/tips/trending", async (req, res) => {
-      try {
-        const result = await tipsCollection
-          .find({ availability: "Public" })
-          .sort({ totalLiked: -1 })
-          .limit(6)
-          .toArray();
-        res.send(result);
-      } catch (err) {
-        res.status(500).send({ message: "Failed to load trending tips." });
-      }
     });
 
     // Send a ping to confirm a successful connection
