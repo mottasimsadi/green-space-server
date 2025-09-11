@@ -18,8 +18,8 @@ This is the backend server for the Gardening Community & Resource Hub. It provid
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/Programming-Hero-Web-Course4/b11a10-server-side-mottasimsadi
-cd b11a10-server-side-mottasimsadi
+git clone https://github.com/mottasimsadi/green-space-server
+cd green-space-server
 ```
 
 ### 2. Install dependencies
